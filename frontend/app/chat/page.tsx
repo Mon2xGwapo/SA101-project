@@ -4,7 +4,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 type Msg = { role: "user" | "assistant"; content: string };
-const API = process.env.NEXT_PUBLIC_API_URL;
+const API = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
 
 async function token() {
   const { data } = await supabase.auth.getSession();
